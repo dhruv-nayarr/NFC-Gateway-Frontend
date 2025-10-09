@@ -66,7 +66,7 @@ fun MainScreen(
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(190.dp)
+                    .height(400.dp)
                     .background(Color(0xFF014BD4))
             ) {
                 Column(modifier = Modifier.fillMaxSize().padding(15.dp),
@@ -142,23 +142,6 @@ fun MainScreen(
                         }
                     }
 
-                    }
-                    Column(
-                        modifier = Modifier.fillMaxSize(),
-                        verticalArrangement = Arrangement.Bottom,
-                        horizontalAlignment = Alignment.CenterHorizontally
-                    ) {
-                        Text(
-                            text = "Designed by",
-                            fontSize = 12.sp,
-                            color = Color.Gray
-                        )
-                        Text(
-                            text = "Diya Narang and Neeraj",
-                            fontSize = 12.sp,
-                            color = Color.Gray
-                        )
-                        Spacer(modifier = Modifier.height(10.dp))
                     }
             }
         }
