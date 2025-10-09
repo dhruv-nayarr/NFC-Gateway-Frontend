@@ -16,8 +16,10 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material.icons.filled.Cabin
@@ -62,6 +64,7 @@ fun MeetingScreen(viewModel: CreateMeetingViewModel = viewModel() , navControlle
     var endTime by remember { mutableStateOf("") }
     val meetingState by viewModel.meetingState.collectAsState()
     var showSuccessDialog by remember { mutableStateOf(false) }
+    val scrollState = rememberScrollState()
     val context = LocalContext.current
 
 //     Show dialog when employee is created successfully
@@ -103,7 +106,7 @@ fun MeetingScreen(viewModel: CreateMeetingViewModel = viewModel() , navControlle
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(Color(0xFF014BD4))
+            .background(Color(0xFF8D5341))
     ) {
 //        val token = tokenManager.getToken(context)
         Column {
@@ -111,21 +114,28 @@ fun MeetingScreen(viewModel: CreateMeetingViewModel = viewModel() , navControlle
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(190.dp)
-                    .background(Color(0xFF014BD4))
+                    .height(390.dp)
+                    .background(Color(0xFF8D5341))
             ) {
                 Icon(
                     Icons.Default.ArrowBack,
                     contentDescription = null,
-                    tint = Color.White, modifier = Modifier.padding(top = 35.dp , start = 10.dp).clickable{
+                    tint = Color.White, modifier = Modifier.padding(top = 45.dp , start = 25.dp).clickable{
                             navController.popBackStack()
                     }
+                )
+                Image(
+                    painter = painterResource(id = R.drawable.create2),
+                    contentDescription = "NFC Logo",
+                    modifier = Modifier.fillMaxWidth().padding(top = 20.dp)
+                        .size(280.dp),
+                    alignment = Alignment.Center,
                 )
                 Column(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
-                    Spacer(modifier = Modifier.height(40.dp))
+                    Spacer(modifier = Modifier.height(325.dp))
                     Row(
                         modifier = Modifier
                             .fillMaxWidth(),
@@ -135,31 +145,29 @@ fun MeetingScreen(viewModel: CreateMeetingViewModel = viewModel() , navControlle
 
                     ) {
 
-                        Box(
-                            modifier = Modifier
-                                .size(100.dp)
-                                .clip(CircleShape)
-//                                .background(Color.Gray)
-                                .padding(start = 10.dp)
-                        ) {
-                            Image(
-                                painter = painterResource(id = R.drawable.nfctools),
-                                contentDescription = "NFC Logo",
-                                modifier = Modifier
-                                    .size(100.dp)
-                                    .clip(CircleShape)
-                            )
-                        }
-                        Spacer(modifier = Modifier.height(8.dp))
+//                        Box(
+//                            modifier = Modifier
+//                                .size(100.dp)
+//                                .clip(CircleShape)
+////                                .background(Color.Gray)
+//                                .padding(start = 10.dp)
+//                        ) {
+//                            Image(
+//                                painter = painterResource(id = R.drawable.nfctools),
+//                                contentDescription = "NFC Logo",
+//                                modifier = Modifier
+//                                    .size(100.dp)
+//                                    .clip(CircleShape)
+//                            )
+//                        }
+//                        Spacer(modifier = Modifier.height(8.dp))
 
                         Column(
                             modifier = Modifier.padding(start = 20.dp),
                             horizontalAlignment = Alignment.Start,
                             verticalArrangement = Arrangement.Center
                         ) {
-                            Text("Create", color = Color.White, fontWeight = FontWeight.SemiBold,fontSize = 25.sp)
-                            Text("Meeting", color = Color.White,fontWeight = FontWeight.SemiBold, fontSize = 25.sp)
-                            Text("Account", color = Color.White, fontWeight = FontWeight.SemiBold,fontSize = 25.sp)
+                            Text("Create Meeting Account ", color = Color.White, fontSize = 27.sp, fontWeight = FontWeight.Bold)
                         }
                     }
                 }
@@ -178,6 +186,7 @@ fun MeetingScreen(viewModel: CreateMeetingViewModel = viewModel() , navControlle
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
+                        .verticalScroll(scrollState)
                         .padding(12.dp),
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
@@ -190,8 +199,7 @@ fun MeetingScreen(viewModel: CreateMeetingViewModel = viewModel() , navControlle
                     )
 
                     Spacer(modifier = Modifier.height(17.dp))
-                    Text("Entre the Details", color = Color.Black, fontSize = 25.sp)
-                    Text("Of Meeting", color = Color.Black, fontSize = 17.sp)
+                    Text("Entre the Details Of Meeting ", color = Color.Black, fontSize = 27.sp, fontWeight = FontWeight.Bold)
 
                     Spacer(modifier = Modifier.height(20.dp))
 
@@ -299,7 +307,7 @@ fun MeetingScreen(viewModel: CreateMeetingViewModel = viewModel() , navControlle
                             .fillMaxWidth()
                             .padding(horizontal = 16.dp),
                         colors = ButtonDefaults.buttonColors(
-                            containerColor = Color(0xFF014BD4)
+                            containerColor = Color(0xFF8D5341)
                         )
                     ) {
                         Text(if (meetingState == "Creating") "Creating..." else "CREATE MEETING")

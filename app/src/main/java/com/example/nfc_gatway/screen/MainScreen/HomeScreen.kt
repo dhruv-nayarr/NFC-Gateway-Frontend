@@ -68,6 +68,7 @@ val context = LocalContext.current
     Box(
         modifier = Modifier
             .fillMaxSize()
+            .fillMaxHeight()
             .background(Color(0xFF014BD4))
     ) {
         Column {
@@ -114,7 +115,7 @@ val context = LocalContext.current
 //                            )
 //                        }
 //                        }
-                        Spacer(modifier = Modifier.height(8.dp))
+                        Spacer(modifier = Modifier.height(18.dp))
 
                             Column(
                                 modifier = Modifier.padding(start = 20.dp),
@@ -147,7 +148,7 @@ val context = LocalContext.current
                 ), // Curved top corners
                 color = Color.White,
                 modifier = Modifier
-                    .fillMaxHeight()
+//                    .fillMaxHeight()
 
             ) {
                 Column(
