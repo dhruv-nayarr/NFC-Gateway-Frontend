@@ -39,6 +39,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
@@ -72,6 +73,11 @@ fun MainScreen(
                 Column(modifier = Modifier.fillMaxSize().padding(15.dp),
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.Center) {
+                    Image(
+                        painter = painterResource(id = R.drawable.nfcvector2),
+                        contentDescription = "Attendance",
+                        modifier = Modifier.size(310.dp)
+                    )
                     Text("GETTING STARTED", color = Color.White, fontSize = 27.sp, fontWeight = FontWeight.Bold)
                     Spacer(modifier = Modifier.height(6.dp))
                     Text("Welcome to NFC-Gateway.!!!", color = Color.White, fontSize = 17.sp)
