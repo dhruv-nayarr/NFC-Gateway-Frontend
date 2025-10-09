@@ -28,7 +28,7 @@ object RetrofitInstance {
                 .create()
 
         Retrofit.Builder()
-            .baseUrl("http://52.66.19.77:8081/")
+            .baseUrl("http://10.0.2.2:8081/")
             .client(client)
             .addConverterFactory(GsonConverterFactory.create(gson))
             .build()
